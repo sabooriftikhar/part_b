@@ -1,0 +1,21 @@
+{
+    "dataset": "IMDb 50K Movie Reviews",
+    "models": {
+        "RNN": {
+            "accuracy": 0.7927927927927928,
+            "precision": 0.779678325248915,
+            "recall": 0.8183279742765274,
+            "f1_score": 0.7985357563080141,
+            "roc_auc": 0.860722814539027
+        },
+        "LSTM": {
+            "accuracy": 0.8773699072206534,
+            "precision": 0.8595104538500765,
+            "recall": 0.9032690246516613,
+            "f1_score": 0.8808466161484191,
+            "roc_auc": 0.948628848070378
+        }
+    },
+    "test_samples": 7437,
+    "best_model_by_f1": "LSTM"
+}

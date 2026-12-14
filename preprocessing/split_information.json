@@ -1,0 +1,13 @@
+{
+    "random_seed": 42,
+    "training_samples": 34704,
+    "validation_samples": 7437,
+    "testing_samples": 7437,
+    "split_ratio": {
+        "training": 0.7,
+        "validation": 0.15,
+        "testing": 0.15
+    },
+    "max_tokens": 30000,
+    "max_sequence_length": 250
+}
