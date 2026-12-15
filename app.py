@@ -148,15 +148,21 @@ def load_keras_model(model_path):
 @st.cache_data
 def load_metrics():
     if METRICS_PATH is None:
-        return {}
+        return {}, "results/metrics.json was not found."
     try:
         with open(METRICS_PATH, "r", encoding="utf-8") as file:
-            return json.load(file)
-    except Exception:
-        return {}
+            data = json.load(file)
+    except (OSError, json.JSONDecodeError) as exc:
+        return {}, f"Could not read metrics.json: {exc}"
 
-metrics_data = load_metrics()
-model_metrics = metrics_data.get("models", {}) if isinstance(metrics_data, dict) else {}
+    if not isinstance(data, dict):
+        return {}, "metrics.json must contain a JSON object."
+    if not isinstance(data.get("models", {}), dict):
+        return {}, "The 'models' value in metrics.json must be a JSON object."
+    return data, None
+
+metrics_data, metrics_error = load_metrics()
+model_metrics = metrics_data.get("models", {})
 
 @st.cache_resource
 def get_model(path_string):
@@ -277,7 +283,7 @@ elif page == "Sentiment Analyzer":
     run_prediction = st.button(
         "✦ Analyze with both models",
         type="primary",
-        use_container_width=True,
+        width="stretch",
     )
 
     available = {
@@ -354,10 +360,12 @@ elif page == "Model Comparison":
         unsafe_allow_html=True,
     )
 
-    if not model_metrics:
+    if metrics_error:
+        st.warning(metrics_error)
+    elif not model_metrics:
         st.warning(
-            "metrics.json was not found or does not contain the expected "
-            "'models' → 'RNN'/'LSTM' structure. Add the Part B results/metrics.json file."
+            "metrics.json does not contain the expected 'models' → "
+            "'RNN'/'LSTM' structure."
         )
     else:
         rows = []
@@ -377,7 +385,7 @@ elif page == "Model Comparison":
             table = pd.DataFrame(rows).set_index("Model")
             st.dataframe(
                 table.style.format("{:.4f}", na_rep="—"),
-                use_container_width=True,
+                width="stretch",
             )
 
             selected_metric = st.selectbox(
@@ -397,7 +405,7 @@ elif page == "Model Comparison":
                 st.bar_chart(
                     pd.DataFrame(chart_rows).set_index("Model"),
                     y="Score",
-                    use_container_width=True,
+                    width="stretch",
                 )
 
             best = metrics_data.get("best_model_by_f1")
@@ -417,7 +425,7 @@ elif page == "Model Comparison":
         path = find_file(filename, RESULT_DIR_CANDIDATES)
         if path:
             st.markdown(f"**{title}**")
-            st.image(str(path), use_container_width=True)
+            st.image(str(path), width="stretch")
 
 # ---------------------------------------------------------
 # METHODOLOGY

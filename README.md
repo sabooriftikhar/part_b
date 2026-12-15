@@ -2,10 +2,10 @@
 
 A Streamlit interface for the Part B IMDb review sentiment experiment.
 
-## Expected folder structure
+## Project structure
 
 ```text
-part_b_streamlit/
+repository-root/
 ├── app.py
 ├── requirements.txt
 ├── models/
@@ -31,12 +31,15 @@ the exact model architecture must be reconstructed before loading those weights.
 
 ## Run locally
 
-Use Python 3.11 or 3.12 in a virtual environment.
+Use Python 3.11, 3.12, or 3.13 in a virtual environment. The saved models were created
+with Keras 3.13.2, so keep the Keras pin in `requirements.txt` aligned with that
+version unless you re-save the models using another version.
 
 ```bash
 python -m venv .venv
-# Windows:
-.venv\Scripts\activate
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+$env:PYTHONUTF8 = "1"
 # macOS/Linux:
 source .venv/bin/activate
 
@@ -46,11 +49,13 @@ streamlit run app.py
 
 ## Streamlit Community Cloud
 
-1. Push this folder and the two `.keras` model files to a GitHub repository.
+1. Push this repository, including `app.py`, `requirements.txt`, both `.keras`
+   model files, and the `results/` folder, to GitHub.
 2. Create a new app in Streamlit Community Cloud.
-3. Select `part_b_streamlit/app.py` as the main file.
-4. Select `part_b_streamlit/requirements.txt` as the dependency file if the deployment interface permits it.
-5. Ensure the model files are committed and paths match the expected structure.
+3. Select `app.py` as the main file. The app and `requirements.txt` are at the
+   repository root, so Community Cloud can detect the dependencies there.
+4. Confirm both `.keras` files and the `results/` folder are committed; the app
+   loads them from paths relative to `app.py`.
 
 ## Notes
 
